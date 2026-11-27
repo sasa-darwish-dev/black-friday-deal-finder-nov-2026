@@ -1,0 +1,214 @@
+/* Compact cards keep the receipt beside the price. */
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.deal-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #d1d7c6;
+  border-radius: 6px;
+  background: #fffef8;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.store-badge {
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #f0efe5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.category {
+  color: #626956;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.product {
+  min-height: 32px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.15;
+  letter-spacing: -.2px;
+}
+
+/* Prices stay prominent in the reduced contact sheet. */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.sale {
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.usual {
+  color: #64695c;
+  font-size: 11px;
+}
+
+.discount {
+  margin-left: auto;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--lime);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* All evidence and timestamps remain visible without truncation. */
+.verdict {
+  padding-left: 6px;
+  margin-bottom: 6px;
+  border-left: 2px solid #7f9b48;
+}
+
+.verdict-label {
+  color: #476326;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.evidence {
+  min-height: 24px;
+  margin: 2px 0 0;
+  color: #535d4c;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.verdict-1 {
+  border-color: #7c8d70;
+}
+
+.verdict-1 .verdict-label {
+  color: #526448;
+}
+
+.verdict-2 {
+  border-color: #c19d54;
+}
+
+.verdict-2 .verdict-label {
+  color: #7a5c20;
+}
+
+.verdict-3 {
+  border-color: #b1816a;
+}
+
+.verdict-3 .verdict-label {
+  color: #86533c;
+}
+
+.source {
+  margin: 0 0 6px;
+  color: #414b3d;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.source-link {
+  text-decoration-color: #929d85;
+  text-underline-offset: 2px;
+}
+
+.source-link:hover,
+.store-link:hover {
+  color: var(--orange);
+}
+
+.card-bottom {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #e4e7da;
+}
+
+.store-link {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-underline-offset: 3px;
+}
+
+/* Four columns at the requested desktop capture width. */
+@media (min-width: 1200px) {
+  .deal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 651px) and (max-width: 950px) {
+  .deal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone cards are compact, with no hidden receipt text. */
+@media (max-width: 650px) {
+  .deal-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .deal-card {
+    padding: 9px 11px;
+  }
+
+  .product {
+    min-height: 0;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .card-top {
+    margin-bottom: 4px;
+  }
+
+  .price-row {
+    margin-bottom: 5px;
+  }
+
+  .sale {
+    font-size: 29px;
+  }
+
+  .evidence {
+    min-height: 0;
+    line-height: 1.25;
+  }
+
+  .verdict {
+    margin-bottom: 5px;
+  }
+
+  .source {
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+
+  .card-bottom {
+    padding-top: 5px;
+  }
+}

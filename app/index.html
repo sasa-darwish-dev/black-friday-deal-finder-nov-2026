@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#253e32">
+  <meta name="description" content="Black Friday and Cyber Monday deals with the prices, the source, and an honest verdict.">
+  <title>Dealcheck — Good deals. Receipts included.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23253e32'/%3E%3Cpath d='m10 21 7 7 14-16' fill='none' stroke='%23e4f1ab' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/cards.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to deals</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#" aria-label="Dealcheck home"><span class="brand-mark" aria-hidden="true">✓</span> Dealcheck<span class="brand-dot">.</span></a>
+    <p class="promise">Less sale noise. More price evidence.</p>
+    <a class="how-link" href="#how">How we check <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="status-dot"></span>BLACK FRIDAY / CYBER MONDAY · 27 NOV 2026</p>
+      <h1 id="page-title">Good deals. <em>Receipts included.</em></h1>
+    </section>
+    <section id="summary" class="summary" aria-label="Deal collection summary"></section>
+    <p class="summary-note">Prices change. Confirm the price, stock, shipping and any conditions at checkout.</p>
+    <form id="controls" class="controls" role="search" aria-label="Find deals"></form>
+    <section aria-labelledby="results-title" id="results" tabindex="-1">
+      <div class="results-heading"><h2 id="results-title">The shortlist <span id="result-count" role="status" aria-live="polite"></span></h2><span id="sort-note">Evidence first. Then the savings.</span></div>
+      <div id="deals" class="deal-grid"></div>
+      <div id="empty" class="empty" hidden><h3>No deals match this combination.</h3><p>Try a broader search or a smaller minimum discount.</p><button type="button" id="clear-empty">Clear all filters</button></div>
+    </section>
+    <aside id="how" class="method"><span class="method-mark" aria-hidden="true">✓</span><div><h2>How we check</h2><p>We list a price only when it was read from a named source, and show when it was read on the deal card. Verdicts use the source’s own price-history statement or the discount calculated from its sale and usual prices. A record low is the source’s claim within its tracking history, not a guarantee across every store. No price is invented.</p><p>Deal sources we check:</p><ul class="source-list">
+      <li><a href="https://www.nbcnews.com/select/shopping/best-black-friday-deals-11-27-2026-rcna611358" target="_blank" rel="noopener">NBC Select deal picks</a></li>
+      <li><a href="https://www.nbcnews.com/select/shopping/walmart-black-friday-deals-2026-rcna610982" target="_blank" rel="noopener">NBC Select Walmart</a></li>
+      <li><a href="https://www.nbcnews.com/select/shopping/target-black-friday-deals-2026-rcna611469" target="_blank" rel="noopener">NBC Select Target</a></li>
+      <li><a href="https://9to5toys.com/2026/11/26/official-best-buy-black-friday-deals-of-the-day-doorbusters/" target="_blank" rel="noopener">9to5Toys Best Buy</a></li>
+      <li><a href="https://www.androidauthority.com/best-black-friday-2026-deals-3733655/" target="_blank" rel="noopener">Android Authority</a></li>
+      <li><a href="https://dealforecast.com/stories/black-friday-record-lows" target="_blank" rel="noopener">DealForecast</a></li>
+      <li><a href="https://www.tomshardware.com/live/news/black-friday-2026-day-three" target="_blank" rel="noopener">Tom’s Hardware</a></li>
+      <li><a href="https://shopping.yahoo.com/deals/breaking-news/live/black-friday-deals-live-now-the-biggest-sales-from-apple-dyson-ugg-ring-patagonia-hoka-and-more-084036968.html" target="_blank" rel="noopener">Yahoo Shopping</a></li>
+    </ul><p>All prices are in USD. Prices change; confirm the price, stock, shipping and any conditions at checkout.</p></div></aside>
+    <footer>Dealcheck / A little skepticism. A better shortlist.<span>Black Friday → Cyber Monday 2026</span></footer>
+  </main>
+</body>
+</html>

@@ -16,7 +16,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -24,6 +24,15 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+function preflightDealcheckSubmission() {
+  const index = join(here, 'app', 'index.html');
+  if (!existsSync(index) || !statSync(index).isFile()) throw new Error('Dealcheck preflight: app/index.html is missing.');
+  const directory = join(here, 'screenshots');
+  const images = existsSync(directory) ? readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isFile() && !entry.name.startsWith('.') && /\.(png|jpe?g)$/i.test(entry.name)) : [];
+  if (images.length < 3 || images.length > 4) throw new Error('Dealcheck preflight: screenshots/ must hold 3 or 4 images. Run sh tools/shoot.sh.');
+}
+
+preflightDealcheckSubmission();
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
