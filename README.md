@@ -4,7 +4,7 @@
 
 # Dealcheck: a Black Friday deal finder
 
-A static Black Friday and Cyber Monday deal finder with 63 checked offers from 12 stores. Cards show sale and usual prices, the computed discount, an evidence-based verdict, the named source and read time, and a direct product link. Search, category, store, minimum-discount, verdict and sort controls work locally; the URL hash preserves a filtered view.
+A static Black Friday and Cyber Monday deal finder with 67 checked offers from 12 stores. Cards show sale and usual prices, the computed discount, an evidence-based verdict, the named source and read time, and a direct product link. Search, category, store, minimum-discount, verdict and sort controls work locally; the URL hash preserves a filtered view.
 
 The source links and checking rule are listed in the site's [How we check](app/index.html#how) section. Prices are shown only when read from a named source, with the read time on each card. Discounts and the collection statistics are computed from the supplied prices.
 
