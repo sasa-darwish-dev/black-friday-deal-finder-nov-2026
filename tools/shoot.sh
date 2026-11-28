@@ -1,5 +1,5 @@
 #!/bin/sh
-# Capture the static Dealcheck site with Chrome, then encode JPEGs at quality 80.
+# Capture the static Dealcheck site with Chrome, lowering JPEG quality when needed.
 set -eu
 cd "$(dirname "$0")/.."
 for required in node google-chrome convert; do
@@ -33,13 +33,19 @@ capture_view() {
     --user-data-dir="$capture_directory/profile-$name" --window-size="$viewport" \
     --virtual-time-budget=3000 --screenshot="$capture_directory/frame.png" \
     "http://127.0.0.1:$port$route" >"$capture_directory/chrome.log" 2>&1
-  convert "$capture_directory/frame.png" -quality 80 "screenshots/$name"
+  quality=80
+  convert "$capture_directory/frame.png" -quality "$quality" "screenshots/$name"
   bytes=$(wc -c <"screenshots/$name")
-  [ "$bytes" -le 262144 ] || { printf '%s exceeds 256 KiB\n' "$name" >&2; exit 1; }
-  printf 'Captured %s (%s bytes)\n' "$name" "$bytes"
+  while [ "$bytes" -gt 262144 ] && [ "$quality" -gt 65 ]; do
+    quality=$((quality - 5))
+    convert "$capture_directory/frame.png" -quality "$quality" "screenshots/$name"
+    bytes=$(wc -c <"screenshots/$name")
+  done
+  [ "$bytes" -le 262144 ] || { printf '%s exceeds 256 KiB at quality %s\n' "$name" "$quality" >&2; exit 1; }
+  printf 'Captured %s (%s bytes, quality %s)\n' "$name" "$bytes" "$quality"
 }
-capture_view 1-deals.jpg 1280,800 '/'
-capture_view 2-kitchen-filter.jpg 1280,800 '/#category=Kitchen&min=25'
-capture_view 3-phone.jpg 390,844 '/'
+capture_view 1-deals.jpg 1280,1600 '/'
+capture_view 2-kitchen-filter.jpg 1280,1600 '/#category=Kitchen&min=25'
+capture_view 3-phone.jpg 390,1500 '/'
 # Retire the replaced view after the new set has been captured successfully.
 find screenshots -maxdepth 1 -type f -name '2-record-lows.jpg' -delete
